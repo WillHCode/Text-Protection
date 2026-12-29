@@ -48,6 +48,7 @@ export default function textProtection({ contact, labels } = {}) {
 function virtualModule(config, options) {
     return {
         name: 'text-protection',
+        resolveId: (id) => (id === MODULE ? `\0${MODULE}` : undefined),
         load(id) {
             if (id !== `\0${MODULE}`) return;
             if (!existsSync(config.manifest)) throw new Error('Aucun texte genere. Lancer "npx text-protection build".');

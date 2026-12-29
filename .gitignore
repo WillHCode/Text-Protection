@@ -1,0 +1,25 @@
+# Dépendances et paquets
+node_modules/
+*.tgz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.dev.vars
+.env
+.env.*
+
+# Cloudflare
+.wrangler/
+
+# Éditeurs / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,102 @@
+---
+/* Texte lisible a l'ecran, mais brouille dans le HTML. La page ne contient que
+   des emplacements vides : les blocs arrivent un par un, au defilement. */
+import { manifest, options } from "virtual:text-protection";
+
+interface Props {
+    doc: string;
+    class?: string;
+}
+
+type Block = { kind: string; length: number };
+
+const { doc, class: className } = Astro.props;
+const entry = (manifest.docs as Record<string, { blocks: Block[] }>)[doc];
+if (!entry) {
+    throw new Error(`Texte protege "${doc}" introuvable. Creer le fichier .md puis lancer "npx text-protection build".`);
+}
+
+const groups: { quote: boolean; blocks: (Block & { index: number })[] }[] = [];
+entry.blocks.forEach((block, index) => {
+    const quote = block.kind === "quote";
+    if (groups.at(-1)?.quote !== quote) groups.push({ quote, blocks: [] });
+    groups.at(-1)!.blocks.push({ ...block, index });
+});
+
+const { labels, contact } = options;
+---
+
+<div
+    class:list={["text-protection", className]}
+    data-text-protection
+    data-doc={doc}
+    data-api={manifest.apiBase}
+    data-loading={labels.loading}
+    data-failed={labels.failed}
+    translate="no"
+>
+    <div data-tp-gate></div>
+    <p class="tp-status" data-tp-status role="status"></p>
+    <button type="button" data-tp-retry hidden>{labels.retry}</button>
+
+    <div class="tp-text" aria-hidden="true" data-tp-text>
+        {groups.map(({ quote, blocks }) => {
+            const Tag = quote ? "blockquote" : "div";
+            return (
+                <Tag>
+                    {blocks.map((block) => (
+                        <p data-block={block.index} style={`--tp-lines: ${Math.ceil(block.length / 70)}`} />
+                    ))}
+                </Tag>
+            );
+        })}
+    </div>
+
+    <p class="tp-note">
+        {labels.note}{" "}
+        {contact && <a href={contact}>{labels.contact}</a>}
+    </p>
+    <noscript><p>{labels.noscript}</p></noscript>
+</div>
+
+<style>
+    .tp-text {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .tp-text p {
+        font-synthesis: none;
+    }
+
+    .tp-text p:empty {
+        min-height: calc(var(--tp-lines) * 1.65em);
+    }
+
+    .tp-status:empty {
+        display: none;
+    }
+
+    .tp-note {
+        font-size: 0.85rem;
+        opacity: 0.75;
+    }
+
+    .tp-note a {
+        color: inherit;
+    }
+
+    @media print {
+        .tp-text {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    import { mountAll } from "text-protection/client";
+
+    mountAll();
+    /* Avec <ClientRouter />, la page change sans rechargement. */
+    document.addEventListener("astro:page-load", mountAll);
+</script>

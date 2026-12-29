@@ -1,0 +1,22 @@
+{
+  "name": "text-protection",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Affiche un texte lisible à l'écran mais brouillé dans le HTML, pour Astro et Cloudflare (Workers ou Pages).",
+  "keywords": ["astro-component", "withastro", "cloudflare", "anti-scraping", "font", "obfuscation"],
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "bin": { "text-protection": "./src/cli/index.js" },
+  "exports": {
+    "./astro": "./src/astro/integration.js",
+    "./ProtectedText.astro": "./src/astro/ProtectedText.astro",
+    "./client": "./src/client/index.js",
+    "./worker": "./src/adapters/worker.js",
+    "./pages": "./src/adapters/pages.js",
+    "./server": "./src/server/index.js"
+  },
+  "files": ["src", "generator/generate.py", "README.md"],
+  "scripts": { "test": "node --test" },
+  "peerDependencies": { "astro": ">=5" },
+  "peerDependenciesMeta": { "astro": { "optional": true } }
+}

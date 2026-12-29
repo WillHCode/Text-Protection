@@ -26,11 +26,9 @@ Le but est de rendre la copie automatique lente et coûteuse, pas impossible.
 Il faut Node 24 et Python 3.11, ou plus récents. Python ne sert qu'à générer les fichiers sur ton PC, pas à la mise en ligne.
 
 ```sh
-npm install ../Text-Protection
+npm install text-protection
 python -m pip install fonttools brotli
 ```
-
-Ce chemin local ne marche que sur ton PC. Pour que Cloudflare puisse construire le site, installe plutôt le package depuis son dépôt : `npm install github:compte/text-protection`.
 
 ### 1. Configurer
 

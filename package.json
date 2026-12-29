@@ -1,12 +1,16 @@
 {
   "name": "text-protection",
   "version": "0.1.0",
-  "private": true,
   "description": "Affiche un texte lisible à l'écran mais brouillé dans le HTML, pour Astro et Cloudflare (Workers ou Pages).",
   "keywords": ["astro-component", "withastro", "cloudflare", "anti-scraping", "font", "obfuscation"],
+  "license": "MIT",
+  "author": "William Hubaux",
+  "repository": { "type": "git", "url": "git+https://github.com/WillHCode/Text-Protection.git" },
+  "homepage": "https://github.com/WillHCode/Text-Protection#readme",
+  "bugs": "https://github.com/WillHCode/Text-Protection/issues",
   "type": "module",
   "engines": { "node": ">=24" },
-  "bin": { "text-protection": "./src/cli/index.js" },
+  "bin": { "text-protection": "src/cli/index.js" },
   "exports": {
     "./astro": "./src/astro/integration.js",
     "./ProtectedText.astro": "./src/astro/ProtectedText.astro",
